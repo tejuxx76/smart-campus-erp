@@ -1,0 +1,21 @@
+Database used in this project:
+
+* MySQL
+* phpMyAdmin
+* XAMPP Server
+
+The project uses a relational database structure for managing:
+
+* Students
+* Teachers
+* Staff
+* Parents
+* Attendance
+* Fees
+* Results
+* Timetable
+* Subjects
+* Notifications
+* Leave Requests
+
+Database schema and production configuration are not publicly included in this repository.
