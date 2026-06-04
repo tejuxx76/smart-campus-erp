@@ -11,6 +11,7 @@ import '../parent/parent_dashboard.dart';
 import '../staff/staff_dashboard.dart';
 import '../management/management_dashboard.dart';
 import '../../services/session_service.dart';
+import 'register_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -126,6 +127,15 @@ class _LoginScreenState extends State<LoginScreen>
     }
   }
 
+  void openRegisterScreen() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const RegisterScreen(),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -177,7 +187,9 @@ class _LoginScreenState extends State<LoginScreen>
                             color: Colors.white,
                           ),
                         ),
+
                         const SizedBox(height: 22),
+
                         const Text(
                           "Welcome Back",
                           style: TextStyle(
@@ -186,7 +198,9 @@ class _LoginScreenState extends State<LoginScreen>
                             color: AppColors.textDark,
                           ),
                         ),
+
                         const SizedBox(height: 8),
+
                         const Text(
                           "Login to your smart campus portal",
                           textAlign: TextAlign.center,
@@ -195,20 +209,26 @@ class _LoginScreenState extends State<LoginScreen>
                             color: AppColors.textGrey,
                           ),
                         ),
+
                         const SizedBox(height: 32),
+
                         CustomTextField(
                           controller: emailController,
                           hintText: "Email Address",
                           icon: Icons.email_outlined,
                         ),
+
                         const SizedBox(height: 16),
+
                         CustomTextField(
                           controller: passwordController,
                           hintText: "Password",
                           icon: Icons.lock_outline,
                           obscureText: true,
                         ),
+
                         const SizedBox(height: 12),
+
                         Align(
                           alignment: Alignment.centerRight,
                           child: TextButton(
@@ -216,13 +236,41 @@ class _LoginScreenState extends State<LoginScreen>
                             child: const Text("Forgot Password?"),
                           ),
                         ),
+
                         const SizedBox(height: 12),
+
                         GradientButton(
                           text: "Login",
                           isLoading: isLoading,
                           onPressed: loginUser,
                         ),
-                        const SizedBox(height: 22),
+
+                        const SizedBox(height: 14),
+
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            const Text(
+                              "Don't have an account?",
+                              style: TextStyle(
+                                color: AppColors.textGrey,
+                                fontSize: 14,
+                              ),
+                            ),
+                            TextButton(
+                              onPressed: openRegisterScreen,
+                              child: const Text(
+                                "Sign Up",
+                                style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+
+                        const SizedBox(height: 10),
+
                         const Text(
                           "Student • Teacher • Parent • Admin",
                           style: TextStyle(
