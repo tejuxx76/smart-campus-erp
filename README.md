@@ -8,7 +8,7 @@
 
 Smart Campus ERP is a modern full-stack educational management system designed to digitize and simplify school and college operations.
 
-The system supports multiple user roles including:
+The system supports multiple user roles including :
 
 * Admin
 * Student
